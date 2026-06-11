@@ -171,10 +171,6 @@ export default function HeartMonitor({ excited = false, flatlined = false }) {
             {displayBpm}
           </span>
           <span className="bpm-unit">BPM</span>
-          <span className={`bpm-cause${excited && !flatlined ? ' show' : ''}`}>
-            <span className="status-dot" aria-hidden="true" />
-            Cause for increased heart rate: Georgia Blue
-          </span>
         </div>
       </div>
     </section>

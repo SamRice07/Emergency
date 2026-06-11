@@ -5,8 +5,8 @@ import ModalShell from './ModalShell.jsx'
 const MILESTONES = [
   [0, 'no pulse. start compressions — push hard and fast.'],
   [4, 'ribs intact (probably). keep pumping.'],
-  [9, 'he\'s mumbling something...'],
-  [14, '...it\'s your name.'],
+  [9, 'color\'s coming back to his face.'],
+  [14, 'he\'s starting to come around.'],
   [20, 'vitals climbing! do not stop now.'],
   [28, '30 compressions, textbook. one more push—'],
 ]

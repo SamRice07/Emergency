@@ -87,7 +87,6 @@ export default function DefibModal({ onClose, onCharge }) {
           >
             CLEAR!
           </button>
-          <p className="modal-foot center">timing is everything. allegedly.</p>
         </>
       ) : (
         <div className="exam-result">
