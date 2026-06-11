@@ -28,8 +28,8 @@ export default function CprModal({ onClose }) {
   useEffect(() => {
     if (revived) return
     decayRef.current = setInterval(() => {
-      setVitality((v) => Math.max(0, v - 2))
-    }, 240)
+      setVitality((v) => Math.max(0, v - 3))
+    }, 200)
     return () => clearInterval(decayRef.current)
   }, [revived])
 
