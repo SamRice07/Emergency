@@ -20,8 +20,12 @@ export default function App() {
   const [spotlight, setSpotlight] = useState(false)
   const monitorRef = useRef(null)
 
+  // Action cards unlock one at a time: paddles → CPR → meet the mother.
+  const [chargeDone, setChargeDone] = useState(false)
+  const [cprDone, setCprDone] = useState(false)
+
   useEffect(() => {
-    const tNotif = setTimeout(() => setNotifOpen(true), 1100)
+    const tNotif = setTimeout(() => setNotifOpen(true), 2000)
     const tSpike = setTimeout(() => setAccepted(true), 2000)
     const tFlat = setTimeout(() => setFlatlined(true), 6300)
     const tHide = setTimeout(() => setNotifOpen(false), 6800)
@@ -66,8 +70,11 @@ export default function App() {
     }
   }, [spotlight])
 
-  // A successful shock in the paddles game brings him back.
-  const handleCharge = () => setFlatlined(false)
+  // A successful shock in the paddles game brings him back and unlocks CPR.
+  const handleCharge = () => {
+    setFlatlined(false)
+    setChargeDone(true)
+  }
 
   return (
     <div className="page">
@@ -77,11 +84,16 @@ export default function App() {
         <div ref={monitorRef} className="monitor-wrap">
           <HeartMonitor excited={accepted} flatlined={flatlined} />
         </div>
-        <ActionCards setActiveModal={setActiveModal} chargePulse={flatlined} />
+        <ActionCards
+          setActiveModal={setActiveModal}
+          chargePulse={flatlined}
+          chargeDone={chargeDone}
+          cprDone={cprDone}
+        />
       </div>
 
       {activeModal === 'cpr' && (
-        <CprModal onClose={() => setActiveModal(null)} />
+        <CprModal onClose={() => setActiveModal(null)} onComplete={() => setCprDone(true)} />
       )}
       {activeModal === 'defib' && (
         <DefibModal onClose={() => setActiveModal(null)} onCharge={handleCharge} />

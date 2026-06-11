@@ -17,7 +17,7 @@ function milestoneFor(n) {
   return msg
 }
 
-export default function CprModal({ onClose }) {
+export default function CprModal({ onClose, onComplete }) {
   const [vitality, setVitality] = useState(8)
   const [compressions, setCompressions] = useState(0)
   const [revived, setRevived] = useState(false)
@@ -31,6 +31,11 @@ export default function CprModal({ onClose }) {
       setVitality((v) => Math.max(0, v - 3))
     }, 200)
     return () => clearInterval(decayRef.current)
+  }, [revived])
+
+  // Reviving him unlocks the next action card.
+  useEffect(() => {
+    if (revived) onComplete?.()
   }, [revived])
 
   const push = () => {
