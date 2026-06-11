@@ -19,21 +19,17 @@ const easeOutCubic = (p) => 1 - Math.pow(1 - p, 3)
 
 export default function HeartMonitor({ excited = false, flatlined = false }) {
   const [boosted, setBoosted] = useState(false)
-  const [tapTip, setTapTip] = useState(false)
   const [bpm, setBpm] = useState(RESTING)
   const [flutter, setFlutter] = useState(0)
   const [spike, setSpike] = useState(false)
-  const [floater, setFloater] = useState(null)
   const [highlight, setHighlight] = useState(false)
-  const graphRef = useRef(null)
   const spikeTimer = useRef(null)
-  const tapTimer = useRef(null)
   const bpmRef = useRef(RESTING)
   const rafRef = useRef(0)
 
   // Where the heart rate *wants* to be right now. Flatline overrides everything.
   const base = excited ? SMITTEN : RESTING
-  const target = flatlined ? 0 : boosted || tapTip ? base + HOVER_BUMP : base
+  const target = flatlined ? 0 : boosted ? base + HOVER_BUMP : base
 
   // Smoothly tween the displayed BPM toward the target. The big jump when
   // Georgia Blue accepts is slow enough to clearly watch it climb.
@@ -80,31 +76,14 @@ export default function HeartMonitor({ excited = false, flatlined = false }) {
   const displayBpm = flatlined ? 0 : Math.max(0, bpm + flutter)
 
   const enter = () => setBoosted(true)
-  const leave = () => {
-    setBoosted(false)
-    setTapTip(false)
-  }
+  const leave = () => setBoosted(false)
 
-  const handleClick = (e) => {
+  const handleClick = () => {
     if (flatlined) return
     setSpike(true)
     if (spikeTimer.current) clearTimeout(spikeTimer.current)
     spikeTimer.current = setTimeout(() => setSpike(false), 520)
-
-    const rect = graphRef.current?.getBoundingClientRect()
-    if (rect) {
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
-      setFloater({ id: Date.now(), x, y })
-      setTimeout(() => setFloater(null), 900)
-    }
-
-    setTapTip(true)
-    if (tapTimer.current) clearTimeout(tapTimer.current)
-    tapTimer.current = setTimeout(() => setTapTip(false), 2600)
   }
-
-  const showTip = (boosted || tapTip) && !flatlined
 
   return (
     <section
@@ -118,7 +97,6 @@ export default function HeartMonitor({ excited = false, flatlined = false }) {
       <div className="monitor-body">
         <button
           type="button"
-          ref={graphRef}
           className={`graph${boosted ? ' boost' : ''}${spike ? ' spike' : ''}${
             excited ? ' excited' : ''
           }${flatlined ? ' flat' : ''}`}
@@ -145,24 +123,6 @@ export default function HeartMonitor({ excited = false, flatlined = false }) {
             </g>
             <line className="ecg-flatline" x1="0" y1="80" x2="600" y2="80" />
           </svg>
-
-          <div className={`graph-tip${showTip ? ' show' : ''}`} role="status">
-            <span className="tip-line">BPM: {displayBpm}</span>
-            <span className="tip-line muted">
-              Risk level: {excited ? 'fully cooked' : 'a little cooked'}
-            </span>
-            <span className="tip-line">Keep going, hero 😉</span>
-          </div>
-
-          {floater && (
-            <span
-              key={floater.id}
-              className="floater"
-              style={{ left: floater.x, top: floater.y }}
-            >
-              bro is fighting for his life
-            </span>
-          )}
         </button>
 
         <div className="monitor-panel">
